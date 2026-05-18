@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayam Serundeng Legendaris - Kedai Lesehan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #e67e22; /* Orange Menggugah Selera */
+            --primary-dark: #d35400;
+            --secondary: #f39c12;
+            --dark: #1a252f;
+            --light: #fffbf2;
+            --wa: #25D366;
+            --gojek: #00A152;
+            --shopee: #FA4554;
+            --text: #333333;
+            --border: rgba(0,0,0,0.08);
+            --danger: #ff4757;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito', Tahoma, Geneva, sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ─── NAVIGATION ─── */
+        nav {
+            background-color: rgba(26, 37, 47, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 200;
+            border-bottom: 2px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--secondary);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover { color: var(--secondary); }
+
+        /* Tombol Hamburger Mobile */
+        .mobile-toggle-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* ─── SIDEBAR MOBILE (OFF-CANVAS) ─── */
+        .sidebar-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 998;
+            opacity: 0; visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+        .mobile-sidebar {
+            position: fixed; top: 0; left: -300px;
+            width: 280px; height: 100vh;
+            background: #ffffff;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+            z-index: 999;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex; flex-direction: column;
+        }
+        .mobile-sidebar.active { transform: translateX(300px); }
+
+        .sidebar-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px; border-bottom: 1px solid var(--border);
+            background: var(--light);
+        }
+        .sidebar-brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; color: var(--primary-dark); }
+        .close-sidebar-btn { background: transparent; border: none; color: #999; cursor: pointer; transition: 0.3s; }
+        .close-sidebar-btn:hover { color: var(--primary); transform: rotate(90deg); }
+
+        .sidebar-menu { list-style: none; padding: 15px 0; display: flex; flex-direction: column; }
+        .sidebar-link { 
+            display: block; padding: 15px 25px; color: var(--dark); 
+            text-decoration: none; font-size: 1rem; font-weight: 700; transition: all 0.3s; 
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+        .sidebar-link:hover { background: #fff5eb; color: var(--primary); padding-left: 32px; }
+
+        /* ─── HERO HEADER ─── */
+        header {
+            background: linear-gradient(rgba(26, 37, 47, 0.75), rgba(26, 37, 47, 0.85)), url('https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=1600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 140px 20px 100px;
+            position: relative;
+        }
+        
+        h1 { 
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem); 
+            margin-bottom: 15px; 
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.5);
+            line-height: 1.1;
+        }
+        
+        p.sub-headline {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-container {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 800;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+        .btn-wa { background-color: var(--wa); }
+        .btn-gojek { background-color: var(--gojek); }
+        .btn-shopee { background-color: var(--shopee); }
+
+        /* ─── MAIN LAYOUT ─── */
+        .main-wrapper {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1.1fr;
+            gap: 40px;
+        }
+
+        /* ─── MAIN CONTENT ─── */
+        .container {
+            padding: 35px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 2rem;
+            border-bottom: 2px dashed var(--secondary);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        /* ─── MINI FOMO STYLES ─── */
+        .fomo-banner {
+            background: rgba(255, 71, 87, 0.08);
+            border-left: 4px solid var(--danger);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #c0392b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        .fomo-badge {
+            background-color: var(--danger);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 10px;
+            vertical-align: middle;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(255, 71, 87, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Menu Items */
+        .menu-item {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(230, 126, 34, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .menu-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .menu-info { flex: 1; }
+        
+        .menu-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .menu-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        
+        .menu-price {
+            color: var(--primary-dark);
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: #fff5eb;
+            padding: 5px 15px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* ─── SIDEBAR (DESKTOP REVIEWS) ─── */
+        .desktop-sidebar {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .review-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s;
+        }
+        .review-card:hover { transform: translateY(-5px); }
+        
+        .review-img {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .review-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .review-name { font-weight: 800; font-size: 1rem; color: var(--dark); }
+        .review-source { font-size: 0.8rem; color: #888; font-weight: 600; }
+        .review-stars { color: var(--secondary); font-size: 0.9rem; margin-bottom: 10px; letter-spacing: 2px; }
+        
+        .review-text {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            font-style: italic;
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .review-date { font-size: 0.75rem; color: #aaa; margin-top: 15px; text-align: right; font-weight: 600; }
+
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+            text-align: center;
+        }
+
+        /* ─── INFO BANNER ─── */
+        .info-banner {
+            background: linear-gradient(135deg, var(--dark), #2c3e50);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(26, 37, 47, 0.2);
+        }
+        .info-banner h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 15px; color: var(--secondary); }
+        .info-banner p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 10px; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 5% 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .footer-brand h2 { font-family: 'Playfair Display', serif; color: var(--secondary); margin-bottom: 15px; font-size: 1.8rem; }
+        .footer-brand p { color: #aaa; font-size: 0.95rem; line-height: 1.6; }
+        
+        .footer-links h3 { margin-bottom: 20px; font-size: 1.2rem; color: white; }
+        .footer-links a {
+            display: inline-block;
+            color: #ddd;
+            text-decoration: none;
+            margin: 5px 10px;
+            padding: 8px 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .footer-links a:hover { background: var(--primary); border-color: var(--primary); color: white; }
+
+        /* Developer Credit Area */
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .copyright { color: #888; font-size: 0.9rem; }
+
+        .developer-credit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(0,0,0,0.2);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+        .developer-credit strong { color: var(--secondary); }
+        .developer-credit img { height: 26px; object-fit: contain; filter: drop-shadow(0 0 2px rgba(255,255,255,0.2)); }
+
+        /* ─── ANIMASI SCROLL (SMOOTH REVEAL) ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            .main-wrapper { grid-template-columns: 1fr; }
+            .desktop-sidebar { position: static; }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle-btn { display: block; }
+            h1 { font-size: 2.2rem; }
+            .menu-item { flex-direction: column; text-align: center; }
+            .menu-img { width: 100%; height: 200px; }
+            .menu-price { margin-top: 10px; }
+            .menu-name { justify-content: center; } 
+            .fomo-badge { margin-top: 5px; margin-left: 0; } 
+            .developer-credit { flex-direction: column; border-radius: 15px; padding: 15px; }
+        }
+
+        /* ─── EDUKASI ─── */
+        .edukasi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 20px;
+        }
+
+        .edukasi-card {
+            background: #fffaf2;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid #ffe0b2;
+            transition: 0.3s;
+        }
+
+        .edukasi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(230,126,34,0.1);
+        }
+
+        .edukasi-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="mobile-sidebar" id="mobileSidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-brand">Kedai Lesehan</span>
+            <button class="close-sidebar-btn" id="closeSidebar" aria-label="Tutup Menu">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#home" class="sidebar-link">🏠 Beranda</a></li>
+            <li><a href="#menu" class="sidebar-link">📋 Menu Andalan</a></li>
+            <li><a href="#keunggulan" class="sidebar-link">✨ Keunggulan</a></li>
+            <li><a href="#testimoni" class="sidebar-link">⭐ Ulasan Pelanggan</a></li>
+            <li><a href="#contact" class="sidebar-link">📞 Info & Lokasi</a></li>
+        </ul>
+        <div style="padding: 20px; margin-top: auto;">
+            <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-wa" style="width: 100%; justify-content: center;">💬 Pesan Sekarang</a>
+        </div>
+    </aside>
+
+    <nav>
+        <a href="#home" class="nav-brand">Mang Ujang</a>
+        <div class="nav-links">
+            <a href="#home">Beranda</a>
+            <a href="#menu">Menu</a>
+            <a href="#keunggulan">Keunggulan</a>
+            <a href="#testimoni">Ulasan</a>
+        </div>
+        <button class="mobile-toggle-btn" id="menuToggle" aria-label="Buka Menu">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </nav>
+
+    <header id="home">
+        <div class="reveal">
+            <h1>🍗 Ayam Serundeng yang Bikin Orang Rela Balik Lagi</h1>
+            <p class="sub-headline"> Gurih • Empuk • Serundeng Melimpah • Favorit Pecinta Kuliner Malam</p>
+            <p style="font-size: 1.1rem; opacity: 0.9;">Buka Setiap Sore - Malam (16.00 - 22.00 WIB)</p>
+            <div class="btn-container">
+                <a href="https://wa.me/6281234567890" class="btn btn-wa" target="_blank">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    WhatsApp
+                </a>
+                <a href="https://gofood.link/..." class="btn btn-gojek" target="_blank">🛵 Order Gojek</a>
+                <a href="https://food.shopee.co.id/..." class="btn btn-shopee" target="_blank">🛍️ Order ShopeeFood</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        
+        <div class="main-content">
+            
+            <div class="container reveal" id="menu">
+                <h2 class="section-title">🍽️ Menu Andalan Kami</h2>
+                
+                <!-- FOMO BANNER -->
+                <div class="fomo-banner">
+                    <span style="font-size: 1.4rem;">🔥</span> 
+                    <span><strong>Peringatan Cepat Habis:</strong> Menu andalan kami biasanya *sold out* sebelum jam 20:00 WIB. Amankan pesananmu sekarang!</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1626082922379-36c9785ce050?w=400" alt="Ayam Serundeng" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-name">
+                            Ayam Serundeng Special
+                            <!-- FOMO BADGE -->
+                            <span class="fomo-badge">🔥 Sisa 7 Porsi!</span>
+                        </div>
+                        <div class="menu-desc">Ayam goreng empuk ditaburi serundeng kelapa extra melimpah. Diramu dengan lebih dari 15+ rempah pilihan khas Nusantara.</div>
+                        <div class="menu-price">Rp 25.000</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400" alt="Ayam Goreng Kalasan" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-name">Ayam Goreng Kalasan</div>
+                        <div class="menu-desc">Resep original turun-temurun. Digoreng dengan teknik khusus menghasilkan tekstur garing di luar, namun sangat empuk di dalam.</div>
+                        <div class="menu-price">Rp 20.000</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1569058242567-93de6f5b9334?w=400" alt="Ayam Penyet" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-name">
+                            Ayam Penyet Sambal Korek
+                            <!-- FOMO BADGE -->
+                            <span class="fomo-badge" style="background:#ff9f43; animation:none;">Terlaris #2</span>
+                        </div>
+                        <div class="menu-desc">Bagi pecinta pedas! Disajikan dengan sambal korek khas maison yang pedasnya menyala dan bikin keringatan.</div>
+                        <div class="menu-price">Rp 22.000</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1632723108485-3dd552a74a9c?w=400" alt="Nasi Uduk" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-name">Paket Komplit Nasi Uduk</div>
+                        <div class="menu-desc">Porsi kenyang! Nasi uduk gurih wangi rempah, 1 potong ayam pilihan, sambal, lalapan segar, dan kerupuk renyah.</div>
+                        <div class="menu-price">Rp 28.000</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container reveal" id="keunggulan">
+                <h2 class="section-title">✨ Mengapa Harus Kami?</h2>
+                <div class="menu-item" style="flex-direction: column; text-align: center;">
+                    <div style="font-size:3rem; margin-bottom:5px;">🌿</div>
+                    <div class="menu-name" style="font-size: 1.4rem;">Bumbu Racikan Spesial</div>
+                    <div class="menu-desc">Menggunakan resep rahasia keluarga turun-temurun, menjamin rasa autentik yang tidak bisa Anda temukan di tempat lain.</div>
+                </div>
+                <div class="menu-item" style="flex-direction: column; text-align: center;">
+                    <div style="font-size:3rem; margin-bottom:5px;">🥥</div>
+                    <div class="menu-name" style="font-size: 1.4rem;">Serundeng "Granat"</div>
+                    <div class="menu-desc">Terbuat dari kelapa parut murni yang digoreng hingga gurih, wangi, dan kering sempurna (tidak lembek/berminyak).</div>
+                </div>
+                <div class="menu-item" style="flex-direction: column; text-align: center;">
+                    <div style="font-size:3rem; margin-bottom:5px;">⏰</div>
+                    <div class="menu-name" style="font-size: 1.4rem;">Tersedia Sore - Malam</div>
+                    <div class="menu-desc">Solusi tepat untuk mengatasi lapar tengah malam, makan malam keluarga, atau acara kumpul dan buka bersama kerabat.</div>
+                </div>
+            </div>
+            
+            <div class="info-banner reveal" id="contact">
+                <h3>📍 Lokasi & Operasional</h3>
+                <p><strong>Kedai Lesehan Mang Ujang</strong></p>
+                <p>Jl. Contoh Alamat No. 123, Kota Tasikmalaya</p>
+                <p style="font-size: 0.95rem; opacity: 0.8; margin-top: 10px; font-style: italic;">(Melayani makan di tempat, bawa pulang, dan pesanan via aplikasi online)</p>
+                
+                <div class="btn-container" style="margin-top: 25px;">
+                    <!-- MAPS URL BUTTON -->
+                    <a href="https://maps.app.goo.gl/contoh_url_maps_kalian" target="_blank" class="btn" style="background:white; color:var(--dark);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        Buka Google Maps
+                    </a>
+                    <a href="https://wa.me/6281234567890" class="btn btn-wa" style="background:white; color:var(--wa);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        Reservasi via WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="desktop-sidebar" id="testimoni">
+            <h3 class="sidebar-title reveal">⭐ Ulasan Pelanggan</h3>
+            
+            <div class="review-card reveal">
+                <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400" alt="Review" class="review-img">
+                <div class="review-header">
+                    <div class="review-avatar">B</div>
+                    <div>
+                        <div class="review-name">Budi Santoso</div>
+                        <div class="review-source">Via Gojek Food</div>
+                    </div>
+                </div>
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <div class="review-text">
+                    "Astaga bumbunya benar-benar nendang! Serundengnya garing dan wangi. Ayamnya juga fresh. Sudah pasti order lagi minggu depan!"
+                </div>
+                <div class="review-date">2 hari yang lalu</div>
+            </div>
+            
+            <div class="review-card reveal">
+                <img src="https://images.unsplash.com/photo-1626082922379-36c9785ce050?w=400" alt="Review" class="review-img">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#00A152;">R</div>
+                    <div>
+                        <div class="review-name">Ratna Dewi</div>
+                        <div class="review-source">Via WhatsApp</div>
+                    </div>
+                </div>
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <div class="review-text">
+                    "Pertama cobain recommended banget! Ayamnya super empuk, bumbunya meresap sampai ke tulang. Sambalnya bikin nagih."
+                </div>
+                <div class="review-date">5 hari yang lalu</div>
+            </div>
+            
+            <div class="review-card reveal">
+                <img src="https://images.unsplash.com/photo-1569058242567-93de6f5b9334?w=400" alt="Review" class="review-img">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#FA4554;">A</div>
+                    <div>
+                        <div class="review-name">Andi Pratama</div>
+                        <div class="review-source">Via ShopeeFood</div>
+                    </div>
+                </div>
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <div class="review-text">
+                    "Makan malam termurah dan termantap! Porsi besar, harga mahasiswa friendly. Pokoknya kedai andalan kalau lagi lapar malem."
+                </div>
+                <div class="review-date">1 minggu yang lalu</div>
+            </div>
+            
+            <div class="review-card reveal">
+                <img src="https://images.unsplash.com/photo-1632723108485-3dd552a74a9c?w=400" alt="Review" class="review-img">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#2c3e50;">S</div>
+                    <div>
+                        <div class="review-name">Siti Aminah</div>
+                        <div class="review-source">Via Gojek Food</div>
+                    </div>
+                </div>
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <div class="review-text">
+                    "Nasi uduknya wangi banget, ayamnya juga gede. Serundengnya dikasih melimpah nggak pelit, puas pokoknya makan di sini!"
+                </div>
+                <div class="review-date">2 minggu yang lalu</div>
+            </div>
+
+        </div> 
+    </div>
+
+    <!-- ─── EDUKASI CONTENT ─── -->
+<section class="container reveal">
+
+    <h2 class="section-title">📚 Tips Kuliner & Fakta Menarik</h2>
+
+    <div class="edukasi-grid">
+
+        <div class="edukasi-card">
+            <h3>🥥 Kenapa Serundeng Itu Bikin Nagih?</h3>
+            <p>
+                Serundeng dibuat dari kelapa parut pilihan yang dimasak
+                bersama rempah hingga menghasilkan rasa gurih alami dan aroma khas Nusantara.
+            </p>
+        </div>
+
+        <div class="edukasi-card">
+            <h3>🌿 Rahasia Ayam Lebih Empuk</h3>
+            <p>
+                Ayam yang dimarinasi lebih lama membuat bumbu meresap
+                hingga ke dalam daging sehingga rasa lebih kaya dan juicy.
+            </p>
+        </div>
+
+        <div class="edukasi-card">
+            <h3>🔥 Sambal Pedas Bukan Sekadar Pedas</h3>
+            <p>
+                Sambal yang baik harus punya keseimbangan rasa:
+                pedas, gurih, sedikit asam, dan aroma bawang yang kuat.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+    <footer>
+        <div class="footer-content reveal">
+            <div class="footer-brand">
+                <h2>Ayam Serundeng Legendaris</h2>
+                <p>Menyajikan cita rasa masakan Nusantara terbaik yang kaya akan rempah sejak tahun 2010. Pilihan tepat untuk memanjakan lidah Anda.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Order Online</h3>
+                <a href="https://wa.me/6281234567890" target="_blank">📱 Order via WhatsApp</a>
+                <a href="https://gofood.link/..." target="_blank">🛵 Order via Gojek</a>
+                <a href="https://food.shopee.co.id/..." target="_blank">🛍️ Order via ShopeeFood</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom reveal">
+            <div class="copyright">
+                &copy; 2026 Ayam Serundeng Legendaris | Kedai Lesehan Mang Ujang. All Rights Reserved.
+            </div>
+            
+            <div class="developer-credit">
+                <span>Developed by: <strong>Anwar Kamaludin (11220078)</strong></span>
+                <span style="height: 4px; width: 4px; background: rgba(255,255,255,0.4); border-radius: 50%;"></span>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span>Teknik Informatika - STMIK DCI</span>
+                    <img src="stmik.png" alt="Logo STMIK DCI">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. FUNGSI SIDEBAR MOBILE (OFF-CANVAS)
+            const menuToggle = document.getElementById('menuToggle');
+            const closeSidebar = document.getElementById('closeSidebar');
+            const mobileSidebar = document.getElementById('mobileSidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+            function openMenu() {
+                mobileSidebar.classList.add('active');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Mengunci scroll body
+            }
+
+            function closeMenu() {
+                mobileSidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = ''; // Mengembalikan scroll body
+            }
+
+            if (menuToggle) menuToggle.addEventListener('click', openMenu);
+            if (closeSidebar) closeSidebar.addEventListener('click', closeMenu);
+            if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeMenu);
+
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // 2. FUNGSI SCROLL ANIMATION (SMOOTH REVEAL)
+            const revealEls = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 }); // Elemen akan muncul saat 10% bagiannya terlihat di layar
+            
+            revealEls.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
